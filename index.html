@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en" data-font="1" data-color="1" data-italic="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meredith Brett Media Brand Preview</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Jost:wght@300;400;500&family=Noto+Serif+Display:wdth,wght@62.5,400&family=Playfair+Display:ital,wght@1,400&display=swap">
+<style>
+/* Layout idea: a real homepage (header, photo hero, word band, services, press, quote, call to action, footer)
+   painted 60 / 30 / 10 from three color tokens, with every type role read from the active font pack. */
+
+/* ---------- Font families. The first name in each stack is the Adobe Fonts face; the second is the
+   Google stand-in that loads today. Add an Adobe Fonts web project and the real faces take over. ---------- */
+:root {
+  --prox: "proxima-nova", "Hanken Grotesk", system-ui, sans-serif;
+  --fut: "futura-pt", "Jost", system-ui, sans-serif;
+  --kep: "kepler-std-condensed-display", "Noto Serif Display", Georgia, serif;
+  --fbig: "freightbig-pro", "Cormorant Garamond", Georgia, serif;
+  --ivy: "ivypresto-display", "Playfair Display", Georgia, serif;
+  color-scheme: light;
+}
+
+/* ---------- Colorways: 60 ground, 30 band, 10 accent ---------- */
+:root[data-color="1"] { /* Black and white with Aqua Splash */
+  --ground: #FFFFFF; --on-ground: #111111; --band: #111111; --on-band: #FFFFFF;
+  --accent: #85CED1; --on-accent: #111111; --dark: #111111; --light: #FFFFFF;
+  --eyebrow-ground: #111111; --eyebrow-band: #85CED1; --eyebrow-dark: #85CED1;
+}
+:root[data-color="2"] { /* Cloud, Timber, Masthead red */
+  --ground: #F4F0E6; --on-ground: #22201A; --band: #22201A; --on-band: #F4F0E6;
+  --accent: #E6210C; --on-accent: #FFFFFF; --dark: #22201A; --light: #F4F0E6;
+  --eyebrow-ground: #22201A; --eyebrow-band: #F4F0E6; --eyebrow-dark: #F4F0E6;
+}
+:root[data-color="3"] { /* Ink, Frost, Lupine */
+  --ground: #161621; --on-ground: #F2F2F8; --band: #F2F2F8; --on-band: #161621;
+  --accent: #A8A4D6; --on-accent: #161621; --dark: #161621; --light: #F2F2F8;
+  --eyebrow-ground: #A8A4D6; --eyebrow-band: #161621; --eyebrow-dark: #A8A4D6;
+  color-scheme: dark;
+}
+
+/* ---------- Font packs ---------- */
+:root[data-font="1"] { /* Name in the descriptor font, serif caps as the accent voice */
+  --name-f: var(--prox); --name-w: 500; --name-t: 0.16em;
+  --disp-f: var(--prox); --disp-w: 500; --disp-t: 0.12em; --disp-lh: 1.2; --disp-s: 0.72;
+  --label-f: var(--prox); --label-w: 500; --label-t: 0.2em;
+  --desc-f: var(--prox); --desc-w: 500; --desc-t: 0.2em; --desc-case: uppercase; --desc-style: normal; --desc-s: 1;
+  --words-f: var(--kep); --words-w: 400; --words-t: 0.04em; --words-s: 1;
+  --quote-f: var(--kep); --quote-style: normal; --quote-w: 400;
+  --body-f: var(--prox);
+}
+:root[data-font="2"] { /* Tracked geometric caps with an italic serif */
+  --name-f: var(--fut); --name-w: 400; --name-t: 0.1em;
+  --disp-f: var(--fut); --disp-w: 400; --disp-t: 0.1em; --disp-lh: 1.2; --disp-s: 0.76;
+  --label-f: var(--fut); --label-w: 500; --label-t: 0.2em;
+  --desc-f: var(--fbig); --desc-w: 500; --desc-t: 0.01em; --desc-case: none; --desc-style: italic; --desc-s: 1.55;
+  --words-f: var(--fut); --words-w: 300; --words-t: 0.3em; --words-s: 0.52;
+  --quote-f: var(--fbig); --quote-style: italic; --quote-w: 500;
+  --body-f: var(--fut);
+}
+:root[data-font="3"] { /* Tight grotesque caps, lighter, with one italic serif word */
+  --name-f: var(--prox); --name-w: 500; --name-t: -0.015em;
+  --disp-f: var(--prox); --disp-w: 500; --disp-t: -0.015em; --disp-lh: 1.04; --disp-s: 1;
+  --label-f: var(--prox); --label-w: 500; --label-t: 0.08em;
+  --desc-f: var(--prox); --desc-w: 400; --desc-t: 0.04em; --desc-case: uppercase; --desc-style: normal; --desc-s: 1.15;
+  --words-f: var(--prox); --words-w: 500; --words-t: 0em; --words-s: 0.8;
+  --quote-f: var(--ivy); --quote-style: italic; --quote-w: 400;
+  --body-f: var(--prox);
+}
+:root[data-font="4"] { /* Bold grotesque name over the tracked descriptor and serif caps */
+  --name-f: var(--prox); --name-w: 700; --name-t: -0.015em;
+  --disp-f: var(--prox); --disp-w: 700; --disp-t: -0.015em; --disp-lh: 1.04; --disp-s: 1;
+  --label-f: var(--prox); --label-w: 500; --label-t: 0.2em;
+  --desc-f: var(--prox); --desc-w: 500; --desc-t: 0.2em; --desc-case: uppercase; --desc-style: normal; --desc-s: 1;
+  --words-f: var(--kep); --words-w: 400; --words-t: 0.04em; --words-s: 1;
+  --quote-f: var(--kep); --quote-style: normal; --quote-w: 400;
+  --body-f: var(--prox);
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ground); color: var(--on-ground); font-family: var(--body-f); font-size: 17px; line-height: 1.6; overflow-x: hidden; transition: background-color .25s, color .25s; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+:focus-visible { outline: 3px solid var(--accent-solid, var(--accent)); outline-offset: 3px; }
+
+/* ---------- Shared type roles ---------- */
+.name { font-family: var(--name-f); font-weight: var(--name-w); letter-spacing: var(--name-t); text-transform: uppercase; line-height: 1.15; }
+.display { font-family: var(--disp-f); font-weight: var(--disp-w); letter-spacing: var(--disp-t); line-height: var(--disp-lh); text-transform: uppercase; text-wrap: balance; }
+.label { font-family: var(--label-f); font-weight: var(--label-w); letter-spacing: var(--label-t); text-transform: uppercase; font-size: 13px; line-height: 1.4; }
+.descriptor { font-family: var(--desc-f); font-weight: var(--desc-w); letter-spacing: var(--desc-t); text-transform: var(--desc-case); font-style: var(--desc-style); font-size: calc(14px * var(--desc-s)); line-height: 1.4; }
+.words { font-family: var(--words-f); font-weight: var(--words-w); letter-spacing: var(--words-t); text-transform: uppercase; font-stretch: 62.5%; line-height: 1.15; }
+.rule { width: 64px; height: 6px; background: var(--accent); }
+.btn { display: inline-block; font-family: var(--label-f); font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 16px 26px; background: var(--accent); color: var(--on-accent); border: 0; cursor: pointer; }
+.btn:hover { filter: brightness(0.94); }
+.textlink { font-family: var(--label-f); font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* The italic serif word. Active in font pack 3, and in pack 4 when the italic switch is on. */
+:root[data-italic="on"] .it {
+  font-family: var(--em-f, var(--ivy)); font-style: italic; font-weight: var(--em-w, 400); text-transform: none; letter-spacing: 0; font-size: 1.3em; line-height: 1;
+}
+:root[data-font="3"][data-italic="on"] .it3 { font-family: var(--ivy); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 1.18em; }
+.sample { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: 0.04em; padding: 4px 8px; border: 1px solid currentColor; border-radius: 3px; opacity: 0.75; white-space: nowrap; }
+
+/* ---------- Preview controls (the tool, not part of the brand) ---------- */
+.tool { position: sticky; top: 0; z-index: 20; background: #ECECEA; color: #111; border-bottom: 1px solid #B9B9B5; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.2; }
+.tool-in { max-width: 1180px; margin: 0 auto; padding: 10px clamp(18px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.tool .ttl { font-weight: 700; margin-right: 4px; }
+.grp { display: flex; align-items: center; gap: 6px; }
+.grp > span { font-weight: 600; margin-right: 2px; }
+.tool button { font: inherit; color: #111; background: #fff; border: 1px solid #8E8E8A; border-radius: 6px; min-width: 40px; min-height: 36px; padding: 6px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.tool button[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+.tool button:focus-visible { outline: 3px solid #2A6DF4; outline-offset: 2px; }
+.tool input[type=text] { font: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; width: 6.4em; min-height: 36px; padding: 6px 8px; border: 1px solid #8E8E8A; border-radius: 6px; background: #fff; color: #111; }
+.tool input[aria-invalid="true"] { border-color: #B3261E; outline: 2px solid #B3261E; }
+.grp label { font-weight: 600; margin-right: 2px; }
+.grp input[type=range] { width: 108px; accent-color: #111; }
+.grp output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.35); flex: none; }
+.cn { display: inline-flex; align-items: baseline; gap: 7px; }
+.cn b { font-weight: 600; }
+.cn code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; opacity: 0.85; }
+@media (max-width: 560px) { .tool .ttl { display: none; } .grp { flex-wrap: wrap; } .cn { flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; } .tool-in { gap: 8px 14px; padding-top: 8px; padding-bottom: 8px; } .tool button { padding: 6px 10px; } }
+.pal { border-top: 1px solid #B9B9B5; background: #F7F7F5; }
+.pal-in { max-width: 1180px; margin: 0 auto; padding: 9px clamp(18px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.pal-in .lead { font-weight: 700; }
+.chip { display: inline-flex; align-items: center; gap: 8px; }
+.chip i { width: 24px; height: 24px; border-radius: 4px; border: 1px solid rgba(0,0,0,.4); flex: none; }
+.chip b { font-weight: 600; }
+.chip code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+.pal-in .warn { color: #8A1C14; font-weight: 600; }
+
+/* ---------- Header ---------- */
+.site-head { background: var(--ground); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 30px; padding-bottom: 30px; }
+.site-head .name { font-size: clamp(24px, 3.2vw, 46px); text-decoration: none; white-space: nowrap; }
+.nav { display: flex; gap: clamp(16px, 2.6vw, 34px); list-style: none; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 720px) { .site-head .wrap { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 20px; padding-bottom: 16px; } .site-head .name { font-size: min(5.6vw, 30px); } .site-head .nav { gap: 22px; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--hero-bg, var(--dark)); color: var(--hero-ink, var(--light)); isolation: isolate; }
+:root[data-hero="light"] .hero-img { filter: brightness(1.45) contrast(0.72); }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--hero-bg, var(--dark)) 94%, transparent) 0%, color-mix(in srgb, var(--hero-bg, var(--dark)) 80%, transparent) 45%, color-mix(in srgb, var(--hero-bg, var(--dark)) 35%, transparent) 100%); }
+.hero .wrap { padding-top: clamp(72px, 12vw, 150px); padding-bottom: clamp(64px, 7vw, 84px); display: grid; gap: 24px; }
+.hero .descriptor { color: var(--eyebrow-hero, var(--eyebrow-dark)); }
+.hero h1 { font-size: calc(clamp(39px, 6.6vw, 88px) * var(--disp-s)); max-width: 13em; }
+:root[data-italic="on"] .hero h1 .it { font-size: 1.1em; line-height: 0.9; }
+/* Pack 2 with italics on: the whole descriptor is already italic, so its inner word is left alone. */
+:root[data-font="2"][data-italic="on"] .descriptor .it { font: inherit; letter-spacing: inherit; text-transform: inherit; }
+/* Italics off in packs 2 and 3: the italic serif lines fall back to the pack's sans. */
+:root[data-font="2"][data-italic="off"] { --desc-f: var(--fut); --desc-w: 500; --desc-t: 0.2em; --desc-case: uppercase; --desc-style: normal; --desc-s: 1; --quote-f: var(--fut); --quote-style: normal; --quote-w: 300; }
+:root[data-font="3"][data-italic="off"] { --quote-f: var(--prox); --quote-style: normal; --quote-w: 500; }
+:root[data-font="2"] { --em-f: var(--fbig); --em-w: 500; }
+.hero h1 .it { color: var(--highlight, var(--accent)); }
+/* Two lines in every font pack on tablets and up; phones wrap naturally. */
+.brk { display: none; }
+@media (min-width: 700px) { .brk { display: inline; } .hero h1 { max-width: none; text-wrap: nowrap; } }
+.hero .sub { max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; }
+.hero .row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 8px; }
+.hero .sample { position: absolute; right: clamp(18px, 4vw, 40px); bottom: 16px; }
+
+/* ---------- Word band (30) ---------- */
+.band { background: var(--band); color: var(--on-band); }
+.wordband .wrap { padding-top: clamp(34px, 5vw, 58px); padding-bottom: clamp(34px, 5vw, 58px); }
+.wordband .words { font-size: calc(clamp(27px, 5.2vw, 64px) * var(--words-s)); }
+
+/* ---------- Services (60) ---------- */
+.services .wrap { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); display: grid; gap: clamp(32px, 5vw, 56px); }
+.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 64px); align-items: start; }
+.intro .label { color: var(--eyebrow-ground); display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.intro h2 { font-size: calc(clamp(26px, 3.8vw, 48px) * var(--disp-s)); }
+.intro .copy { display: grid; gap: 16px; max-width: 38em; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid color-mix(in srgb, var(--on-ground) 22%, transparent); }
+.card { padding: 26px 22px 6px 0; display: grid; gap: 12px; align-content: start; }
+.card + .card { padding-left: 22px; border-left: 1px solid color-mix(in srgb, var(--on-ground) 22%, transparent); }
+.card .num { color: var(--eyebrow-ground); }
+.card h3 { font-family: var(--disp-f); font-weight: var(--disp-w); letter-spacing: var(--disp-t); text-transform: uppercase; font-size: calc(21px * (0.35 + 0.65 * var(--disp-s))); line-height: 1.2; }
+.card p { font-size: 16px; }
+@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card:nth-child(3) { padding-left: 0; border-left: 0; } .card:nth-child(n+3) { border-top: 1px solid color-mix(in srgb, var(--on-ground) 22%, transparent); } }
+@media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } .card + .card { padding-left: 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--on-ground) 22%, transparent); } }
+
+/* ---------- Press (60) ---------- */
+.press-row { padding-top: 30px; padding-bottom: 30px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px clamp(18px, 3vw, 40px); border-top: 1px solid color-mix(in srgb, var(--on-ground) 22%, transparent); }
+.press .label { color: var(--eyebrow-ground); }
+.press ul { display: flex; flex-wrap: wrap; gap: 10px clamp(18px, 3vw, 40px); list-style: none; font-family: var(--words-f); font-weight: var(--words-w); font-stretch: 62.5%; font-size: 22px; line-height: 1.3; }
+:root[data-font="2"] .press ul, :root[data-font="3"] .press ul { font-family: var(--quote-f); font-style: var(--quote-style); font-weight: var(--quote-w); }
+
+/* ---------- Quote (30) ---------- */
+.quote .wrap { padding-top: clamp(56px, 8vw, 100px); padding-bottom: clamp(56px, 8vw, 100px); display: grid; gap: 26px; }
+.quote blockquote { font-family: var(--quote-f); font-style: var(--quote-style); font-weight: var(--quote-w); font-stretch: 62.5%; font-size: clamp(27px, 4.2vw, 52px); line-height: 1.2; max-width: 22em; text-wrap: balance; }
+.quote .label { color: var(--eyebrow-band); }
+
+/* ---------- Call to action (10) ---------- */
+.cta { background: var(--accent); color: var(--cta-ink, var(--on-accent)); }
+.cta .wrap { padding-top: clamp(36px, 5vw, 56px); padding-bottom: clamp(36px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px; }
+.cta h2 { font-size: calc(clamp(24px, 3.4vw, 42px) * var(--disp-s)); }
+.cta .btn { background: var(--cta-ink, var(--on-accent)); color: var(--cta-fill, var(--accent)); }
+
+/* ---------- Footer (30) ---------- */
+.foot .wrap { padding-top: clamp(44px, 6vw, 72px); padding-bottom: 36px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px 48px; align-items: end; }
+.foot .name { font-size: clamp(26px, 3.6vw, 44px); }
+.foot .descriptor { margin-top: 14px; color: var(--on-band); }
+.foot .nav { flex-wrap: wrap; }
+.foot small { grid-column: 1 / -1; font-size: 14px; opacity: 0.8; border-top: 1px solid color-mix(in srgb, var(--on-band) 25%, transparent); padding-top: 18px; }
+@media (max-width: 720px) { .foot .wrap { grid-template-columns: minmax(0, 1fr); } .foot .nav li { display: block !important; } }
+</style>
+</head>
+<body>
+
+<!-- ===== Preview controls ===== -->
+<div class="tool" role="region" aria-label="Preview controls">
+  <div class="tool-in">
+    <span class="ttl">Brand preview</span>
+    <div class="grp" role="group" aria-label="Font pack">
+      <span>Fonts</span>
+      <button type="button" id="font1" data-font="1" aria-pressed="true">1</button>
+      <button type="button" id="font2" data-font="2" aria-pressed="false">2</button>
+      <button type="button" id="font3" data-font="3" aria-pressed="false">3</button>
+      <button type="button" id="font4" data-font="4" aria-pressed="false">4</button>
+    </div>
+    <div class="grp" role="group" aria-label="Italics" id="italicGrp">
+      <span>Italics</span>
+      <button type="button" id="italicOff" data-italic="off" aria-pressed="true">Off</button>
+      <button type="button" id="italicOn" data-italic="on" aria-pressed="false">On</button>
+    </div>
+    <div class="grp" role="group" aria-label="Colorway">
+      <span>Colors</span>
+      <button type="button" id="color1" data-color="1" aria-pressed="true"><i class="dot" style="background:#85CED1"></i><span class="cn"><b>Aqua</b><code>#85CED1</code></span></button>
+      <button type="button" id="color2" data-color="2" aria-pressed="false"><i class="dot" style="background:#E6210C"></i><span class="cn"><b>Red</b><code>#E6210C</code></span></button>
+      <button type="button" id="color3" data-color="3" aria-pressed="false"><i class="dot" style="background:#A8A4D6"></i><span class="cn"><b>Lilac</b><code>#A8A4D6</code></span></button>
+      <button type="button" id="color4" data-color="other" aria-pressed="false"><i class="dot" id="otherDot" style="background:#C8A24B"></i><span class="cn"><b>Other</b></span></button>
+      <input type="text" id="otherHex" value="#C8A24B" maxlength="7" size="8" spellcheck="false" autocomplete="off" aria-label="Hex code for the Other accent color">
+    </div>
+    <div class="grp" role="group" aria-label="Hero image">
+      <span>Hero</span>
+      <button type="button" id="heroDark" data-hero="dark" aria-pressed="true">Dark</button>
+      <button type="button" id="heroLight" data-hero="light" aria-pressed="false">Light</button>
+    </div>
+    <div class="grp">
+      <label for="accent">Accent</label>
+      <input type="range" id="accent" min="10" max="100" step="10" value="100">
+      <output id="accentOut" for="accent">100%</output>
+    </div>
+  </div>
+  <div class="pal"><div class="pal-in" id="palette" aria-live="polite" aria-label="Colors in this palette"></div></div>
+</div>
+
+<!-- ===== The page ===== -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="name" href="#top">Meredith Brett Media</a>
+    <ul class="nav label">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#press">Press</a></li>
+      <li class="keep"><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-img" alt="" src="hero.jpg">
+    <div class="wrap">
+      <div class="rule"></div>
+      <p class="descriptor">Marketing &amp; <span class="it">storytelling</span> for business</p>
+      <h1 class="display">Twenty years of <br class="brk">getting brands <span class="it">seen.</span></h1>
+      <p class="sub">Outdoor, travel, and art brands into the New York Times, onto festival screens, and in front of the people who matter in their world.</p>
+      <div class="row">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="textlink" href="#work">See the work</a>
+      </div>
+    </div>
+    <span class="sample">Placeholder image</span>
+  </section>
+
+  <section class="band wordband" aria-label="Brand character">
+    <div class="wrap">
+      <p class="words">Dynamic. <span class="it3">Sophisticated.</span> Spirited.</p>
+    </div>
+  </section>
+
+  <section class="services" id="work">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="label"><span class="rule" style="width:36px;height:4px"></span>What I do</p>
+          <h2 class="display">Lorem ipsum dolor sit amet consectetur</h2>
+        </div>
+        <div class="copy">
+          <p><span class="sample">Placeholder text</span></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. <a class="inl" href="#about">Excepteur sint occaecat</a> cupidatat non proident.</p>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card"><p class="label num">01</p><h3>Public Relations</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.</p></article>
+        <article class="card"><p class="label num">02</p><h3>Marketing Strategy</h3><p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></article>
+        <article class="card"><p class="label num">03</p><h3>Programming</h3><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p></article>
+        <article class="card"><p class="label num">04</p><h3>Film Production</h3><p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="press" id="press">
+    <div class="wrap"><div class="press-row">
+      <p class="label">As seen in</p>
+      <ul>
+        <li>The New York Times</li>
+        <li>The Wall Street Journal</li>
+        <li>Forbes</li>
+        <li>Travel + Leisure</li>
+        <li>The Art Newspaper</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section class="band quote" id="about">
+    <div class="wrap">
+      <div class="rule"></div>
+      <blockquote>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</blockquote>
+      <p class="label">Client name, Company</p>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2 class="display">Let's get your brand seen.</h2>
+      <a class="btn" href="#contact">Start a project</a>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <p class="name">Meredith Brett<br>Media</p>
+      <p class="descriptor">Marketing &amp; <span class="it">storytelling</span> for business</p>
+    </div>
+    <ul class="nav label">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <small>Golden and Aspen, Colorado. Sample page for reviewing fonts and colors.</small>
+  </div>
+</footer>
+
+<script>
+(function () {
+    var root = document.documentElement;
+  var state = { font: 1, color: 1, it: { 1: false, 2: true, 3: true, 4: false }, accent: 100, other: "#C8A24B", hero: "dark" };
+  // Same values as the CSS colorways. Used to work out what the accent becomes at lower strength.
+  var PAL = {
+    1: { ground: "#FFFFFF", band: "#111111", dark: "#111111", light: "#FFFFFF", accent: "#85CED1", names: ["White", "Black", "Aqua Splash"] },
+    2: { ground: "#F4F0E6", band: "#22201A", dark: "#22201A", light: "#F4F0E6", accent: "#E6210C", names: ["Cloud", "Timber", "Masthead red"] },
+    3: { ground: "#161621", band: "#F2F2F8", dark: "#161621", light: "#F2F2F8", accent: "#A8A4D6", names: ["Ink", "Frost", "Lupine"] }
+  };
+  // OKLCH conversions, used to build a colorway from any accent.
+  function toOklch(h) {
+    var c = rgb(h).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    var l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]),
+        m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]),
+        q = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+    var L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * q, A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * q, B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * q;
+    return [L, Math.sqrt(A * A + B * B), Math.atan2(B, A)];
+  }
+  function fromOklch(L, C, H) {
+    var A = C * Math.cos(H), B = C * Math.sin(H);
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), q = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    var lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * q];
+    return hex(lin.map(function (v) { v = Math.min(1, Math.max(0, v)); return 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055); }));
+  }
+  // Start at the 10 and work back: both main colors are near-neutrals tinted toward the accent's hue,
+  // and the page leads (the 60) with whichever one the accent reads better on.
+  function buildFrom(accent) {
+    var o = toOklch(accent), tint = o[1] < 0.02 ? 0 : 1;
+    var light = fromOklch(0.962, 0.010 * tint, o[2]), dark = fromOklch(0.215, 0.018 * tint, o[2]);
+    var leadDark = ratio(accent, dark) > ratio(accent, light);
+    return { ground: leadDark ? dark : light, band: leadDark ? light : dark, dark: dark, light: light, accent: accent,
+      names: leadDark ? ["Dark neutral", "Light neutral", "Your accent"] : ["Light neutral", "Dark neutral", "Your accent"] };
+  }
+  function palette() { return state.color === "other" ? buildFrom(state.other) : PAL[state.color]; }
+  function cleanHex(v) {
+    v = String(v).trim().replace(/^#/, "");
+    if (/^[0-9a-fA-F]{3}$/.test(v)) v = v.replace(/./g, "$&$&");
+    return /^[0-9a-fA-F]{6}$/.test(v) ? "#" + v.toUpperCase() : null;
+  }
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function hex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join("").toUpperCase(); }
+  function lum(h) { var c = rgb(h).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function over(top, bg, t) { var a = rgb(top), b = rgb(bg); return hex(a.map(function (v, i) { return v * t + b[i] * (1 - t); })); }
+  function best(bg, opts) { return opts.reduce(function (m, o) { return ratio(o, bg) > ratio(m, bg) ? o : m; }); }
+  // The accent is drawn at the chosen strength. Type that sits on it, and accent-colored type,
+  // are re-checked each time: where the softened accent no longer passes, plain text color is used.
+  function derive() {
+    var p = palette(), t = state.accent / 100, a = rgb(p.accent), inks = [p.dark, p.light, "#FFFFFF"];
+    var heroBg = state.hero === "light" ? p.light : p.dark, heroInk = state.hero === "light" ? p.dark : p.light;
+    var onG = over(p.accent, p.ground, t), onB = over(p.accent, p.band, t), onD = over(p.accent, p.dark, t), onH = over(p.accent, heroBg, t);
+    var set = function (k, v) { root.style.setProperty(k, v); };
+    set("--ground", p.ground); set("--band", p.band); set("--dark", p.dark); set("--light", p.light);
+    set("--on-ground", best(p.ground, [p.dark, p.light])); set("--on-band", best(p.band, [p.dark, p.light]));
+    root.style.colorScheme = lum(p.ground) < 0.2 ? "dark" : "light";
+    set("--accent", "rgba(" + a.join(",") + "," + t + ")");
+    set("--accent-solid", p.accent);
+    set("--hero-bg", heroBg); set("--hero-ink", heroInk);
+    set("--on-accent", best(onH, inks));
+    set("--eyebrow-hero", ratio(onH, heroBg) >= 4.5 ? onH : heroInk);
+    set("--cta-fill", onG); set("--cta-ink", best(onG, inks));
+    set("--eyebrow-ground", ratio(onG, p.ground) >= 4.5 ? onG : best(p.ground, [p.dark, p.light]));
+    set("--eyebrow-band", ratio(onB, p.band) >= 4.5 ? onB : best(p.band, [p.dark, p.light]));
+    set("--eyebrow-dark", ratio(onD, p.dark) >= 4.5 ? onD : p.light);
+    set("--highlight", ratio(onH, heroBg) >= 3 ? onH : heroInk);
+    showPalette(p, onG, onB);
+  }
+  // The palette row under the controls: every color in the chosen colorway, with its hex code.
+  function showPalette(p, onG, onB) {
+    var box = document.getElementById("palette"); box.textContent = "";
+    function add(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; box.appendChild(e); return e; }
+    function chip(role, name, hx) {
+      var c = add("span", "chip"); var sw = document.createElement("i"); sw.style.background = hx; c.appendChild(sw);
+      var b = document.createElement("b"); b.textContent = role + " \u00B7 " + name; c.appendChild(b);
+      var code = document.createElement("code"); code.textContent = hx; c.appendChild(code);
+    }
+    add("span", "lead", "Palette");
+    chip("60", p.names[0], p.ground); chip("30", p.names[1], p.band); chip("10", p.names[2], p.accent);
+    if (state.accent < 100) {
+      chip("Accent at " + state.accent + "%", "on the 60", onG);
+      chip("Accent at " + state.accent + "%", "on the 30", onB);
+    }
+    if (ratio(p.accent, p.dark) < 1.6) add("span", "warn", "Hard to see on the dark sections");
+    else if (ratio(p.accent, p.light) < 1.6) add("span", "warn", "Hard to see on the light sections");
+  }
+
+  function readHash() {
+    var m = /^#font-([1-4])-color-([1-3]|other-[0-9a-f]{6})(-italic)?(?:-accent-([1-9]0))?(-light-hero)?$/.exec(location.hash || "");
+    if (!m) return false;
+    state.font = +m[1]; if (m[2].length > 1) { state.color = "other"; state.other = "#" + m[2].slice(6).toUpperCase(); } else { state.color = +m[2]; } state.it[state.font] = !!m[3]; state.accent = m[4] ? +m[4] : 100; state.hero = m[5] ? "light" : "dark";
+    return true;
+  }
+  function hashName() {
+    return "font-" + state.font + "-color-" + (state.color === "other" ? "other-" + state.other.slice(1).toLowerCase() : state.color) + (state.it[state.font] ? "-italic" : "") + (state.accent < 100 ? "-accent-" + state.accent : "") + (state.hero === "light" ? "-light-hero" : "");
+  }
+  function apply(writeHash) {
+    root.dataset.font = state.font;
+    root.dataset.color = state.color;
+    root.dataset.italic = state.it[state.font] ? "on" : "off";
+    root.dataset.hero = state.hero;
+    document.querySelectorAll(".tool [data-hero]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hero === state.hero)); });
+    derive();
+    var hx = document.getElementById("otherHex");
+    document.getElementById("otherDot").style.background = state.other;
+    if (document.activeElement !== hx) hx.value = state.other;
+    document.getElementById("accent").value = state.accent;
+    document.getElementById("accentOut").textContent = state.accent + "%";
+    document.querySelectorAll(".tool [data-font]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.font === state.font)); });
+    document.querySelectorAll(".tool [data-color]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.color === String(state.color))); });
+    document.querySelectorAll(".tool [data-italic]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.italic === "on") === state.it[state.font])); });
+    if (writeHash) { try { history.replaceState(null, "", "#" + hashName()); } catch (e) { /* preview frames may refuse; the page still works */ } }
+  }
+
+  document.querySelector(".tool").addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.font) { state.font = +b.dataset.font; apply(true); }
+    else if (b.dataset.color) { state.color = b.dataset.color === "other" ? "other" : +b.dataset.color; apply(true); }
+    else if (b.dataset.hero) { state.hero = b.dataset.hero; apply(true); }
+    else if (b.dataset.italic) { state.it[state.font] = b.dataset.italic === "on"; apply(true); }
+  });
+  document.getElementById("accent").addEventListener("input", function (e) { state.accent = +e.target.value; apply(true); });
+  document.getElementById("otherHex").addEventListener("input", function (e) {
+    var v = cleanHex(e.target.value);
+    e.target.setAttribute("aria-invalid", String(!v));
+    if (v) { state.other = v; state.color = "other"; apply(true); }
+  });
+  window.addEventListener("hashchange", function () { if (readHash()) apply(false); });
+  readHash();
+  apply(false);
+})();
+</script>
+</body>
+</html>
