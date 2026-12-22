@@ -223,11 +223,10 @@ a { color: inherit; }
 .press ul { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(20px, 3vw, 40px); list-style: none; font-size: 15px; letter-spacing: 0.16em; text-transform: uppercase; }
 .press-logos li { display: flex; align-items: center; min-height: 34px; }
 .press-logos img { flex: none; max-width: none; height: var(--lh, 28px); width: auto; filter: brightness(0); opacity: 0.88; }
-/* Per-logo heights, set by eye so the six read at one weight. Two of the files carry empty space around the mark,
+/* Per-logo heights, set by eye so the five read at one weight. Two of the files carry empty space around the mark,
    so those two slots crop to the mark. The crops fit those exact files: a different file needs its rule removed. */
 .press-logos [data-logo="new-york-times"] { --lh: 25px; }
 .press-logos [data-logo="wall-street-journal"] img { --lh: 23px; aspect-ratio: 1036 / 101; object-fit: cover; margin-inline: -26px; }
-.press-logos [data-logo="forbes"] { --lh: 24px; }
 .press-logos [data-logo="travel-and-leisure"] { --lh: 27px; }
 .press-logos [data-logo="the-art-newspaper"] img { --lh: 34px; aspect-ratio: 320 / 60; object-fit: cover; margin-inline: -8px; }
 .press-logos [data-logo="conde-nast-traveler"] { --lh: 30px; }
@@ -242,7 +241,6 @@ a { color: inherit; }
       <ul class="press-logos">
         <li data-logo="new-york-times">The New York Times</li>
         <li data-logo="wall-street-journal">The Wall Street Journal</li>
-        <li data-logo="forbes">Forbes</li>
         <li data-logo="travel-and-leisure">Travel + Leisure</li>
         <li data-logo="the-art-newspaper">The Art Newspaper</li>
         <li data-logo="conde-nast-traveler">Condé Nast Traveler</li>
@@ -344,16 +342,25 @@ a { color: inherit; }
   document.getElementById("accent").addEventListener("input", function (e) { own[cw] = +e.target.value; apply(true); });
   document.querySelector(".tool").addEventListener("click", function (e) { var b = e.target.closest("[data-cw]"); if (b) { cw = +b.dataset.cw; apply(true); } });
   window.addEventListener("hashchange", function () { readHash(); apply(false); });
-  // Press logos: a file named logos/<name>.svg or .png beside this page replaces that publication's text name
-  // and is drawn solid black. With no file, the name shows in type.
+  // Press logos: a file in the logos folder beside this page replaces that publication's text name and is drawn
+  // solid black. With no file, the name shows in type. A file can be named for its slot (logos/<name>.svg or .png)
+  // or keep the name it was downloaded with, listed here.
+  var LOGO_FILES = {
+    "new-york-times": ["NewYorkTimes.svg"],
+    "wall-street-journal": ["The_Wall_Street_Journal-Logo.wine.svg", "The Wall Street Journal-Logo.wine.svg"],
+    "travel-and-leisure": ["Travel + Leisure.svg", "Travel_+_Leisure.svg", "Travel & Leisure.svg", "Travel_&_Leisure.svg", "Travel___Leisure.svg"],
+    "the-art-newspaper": ["the-art-newspaper-logo-png_seeklogo-345582.png"],
+    "conde-nast-traveler": ["Cond\u00e9_Nast_Traveler_logo.svg", "Conde\u0301_Nast_Traveler_logo.svg", "Cond\u00e9 Nast Traveler logo.svg"]
+  };
   document.querySelectorAll(".press-logos [data-logo]").forEach(function (li) {
-    var name = li.textContent, exts = ["svg", "png"];
+    var name = li.textContent, slot = li.dataset.logo;
+    var files = [slot + ".svg", slot + ".png"].concat(LOGO_FILES[slot] || []);
     (function next() {
-      if (!exts.length) return;
+      if (!files.length) return;
       var img = new Image(); img.alt = name;
       img.onload = function () { li.textContent = ""; li.appendChild(img); };
       img.onerror = next;
-      img.src = "logos/" + li.dataset.logo + "." + exts.shift();
+      img.src = "logos/" + encodeURIComponent(files.shift());
     })();
   });
   readHash(); apply(false);
