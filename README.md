@@ -1,16 +1,14 @@
-# Meredith Brett Media brand preview
+# Meredith Brett Media homepage preview
 
-A sample homepage for reviewing font and color options for Meredith Brett Media.
+A sample homepage for reviewing the color and layout direction for Meredith Brett Media.
 
 Open `index.html`, or the published page, and use the bar at the top:
 
-- **Fonts** 1 to 4, each with **Italics** off or on
-- **Colors**: Aqua, Red, Lilac, or **Other** with any hex code
-- **Hero**: dark or light
-- **Accent**: strength of the accent color, in 10% steps
+- **Colors** 1 and 2: two accent colorways on the same base (Spruce, Lake, Snow)
+- **Accent strength**: softens the accent colors, in 10% steps
 
-The **Palette** row lists every color in the current colorway with its hex code. The web address records the current combination, so any view can be shared as a link.
+The row of chips lists each color on the page with its hex code. The web address records the current view, so any view can be shared as a link.
 
-The hero image and the body copy are placeholders. Fonts load from Google Fonts as stand-ins for the final typefaces.
+Copy and work titles are samples. Photos are stock stand-ins. Fonts load from Google Fonts as stand-ins for the final typefaces.
 
 Built by Baseline Brands.
