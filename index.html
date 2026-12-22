@@ -344,7 +344,7 @@ a { color: inherit; }
   window.addEventListener("hashchange", function () { readHash(); apply(false); });
   // Press logos: a file in the logos folder beside this page replaces that publication's text name and is drawn
   // solid black. With no file, the name shows in type. A file can be named for its slot (logos/<name>.svg or .png)
-  // or keep the name it was downloaded with, listed here.
+  // or keep the name it was downloaded with, listed here. A doubled ending (.svg.svg) is accepted too.
   var LOGO_FILES = {
     "new-york-times": ["NewYorkTimes.svg"],
     "wall-street-journal": ["The_Wall_Street_Journal-Logo.wine.svg", "The Wall Street Journal-Logo.wine.svg"],
@@ -354,7 +354,7 @@ a { color: inherit; }
   };
   document.querySelectorAll(".press-logos [data-logo]").forEach(function (li) {
     var name = li.textContent, slot = li.dataset.logo;
-    var files = [slot + ".svg", slot + ".png"].concat(LOGO_FILES[slot] || []);
+    var files = [slot + ".svg", slot + ".png", slot + ".svg.svg", slot + ".png.png"].concat(LOGO_FILES[slot] || []);
     (function next() {
       if (!files.length) return;
       var img = new Image(); img.alt = name;
