@@ -9,6 +9,8 @@ Open `index.html`, or the published page, and use the bar at the top:
 
 The row of chips lists each color on the page with its hex code. The web address records the current view, so any view can be shared as a link.
 
+The "As seen in" row shows each publication's name in type. To show a logo instead, add a file to a `logos` folder beside `index.html`, named for its slot: `new-york-times`, `wall-street-journal`, `forbes`, `travel-and-leisure`, `the-art-newspaper` or `conde-nast-traveler`, as `.svg` or `.png` with a transparent background. The page draws every logo in solid black.
+
 Copy and work titles are samples. Photos are stock stand-ins. Fonts load from Google Fonts as stand-ins for the final typefaces.
 
 Built by Baseline Brands.
