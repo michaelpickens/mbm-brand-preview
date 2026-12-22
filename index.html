@@ -148,9 +148,7 @@ a { color: inherit; }
 </section>
 
 <style>
-.light .eyebrow { color: var(--eyebrow-light); display: flex; align-items: center; gap: 12px; }
-.light .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--rule-light); flex: none; }
-.light .quote .eyebrow::before { display: none; }
+.light .eyebrow { color: var(--eyebrow-light); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .light h2 { font-size: clamp(22px, 2.9vw, 36px); }
 .light h2 em { font-style: normal; color: var(--hl-light); }
@@ -163,8 +161,8 @@ a { color: inherit; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { padding: 26px 22px 6px 0; display: grid; gap: 10px; align-content: start; }
 .card + .card { padding-left: 22px; border-left: 1px solid rgba(10,15,24,.2); }
-.card .num { color: var(--label-light); }
-.card h3 { font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; font-size: 18px; line-height: 1.25; }
+.card h3 { font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; font-size: 22px; line-height: 1.25; }
+@media (min-width: 901px) { .card h3 { min-height: 2.5em; } }
 .card p { font-size: 16px; }
 @media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card:nth-child(3) { padding-left: 0; border-left: 0; } .card:nth-child(n+3) { border-top: 1px solid rgba(10,15,24,.2); } }
 @media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } .card + .card { padding-left: 0; border-left: 0; border-top: 1px solid rgba(10,15,24,.2); } }
@@ -183,10 +181,10 @@ a { color: inherit; }
       </div>
     </div>
     <div class="cards hair">
-      <article class="card"><p class="label num">01</p><h3>Public Relations</h3><p>National and trade press for outdoor, travel, and art brands.</p></article>
-      <article class="card"><p class="label num">02</p><h3>Marketing Strategy</h3><p>Positioning and campaign plans built around what earns attention.</p></article>
-      <article class="card"><p class="label num">03</p><h3>Programming</h3><p>Festival lineups and event programs, from first call to opening night.</p></article>
-      <article class="card"><p class="label num">04</p><h3>Film Production</h3><p>Short films and branded stories, made with crews that fit the job.</p></article>
+      <article class="card"><h3>Public Relations</h3><p>National and trade press for outdoor, travel, and art brands.</p></article>
+      <article class="card"><h3>Marketing Strategy</h3><p>Positioning and campaign plans built around what earns attention.</p></article>
+      <article class="card"><h3>Programming</h3><p>Festival lineups and event programs, from first call to opening night.</p></article>
+      <article class="card"><h3>Film Production</h3><p>Short films and branded stories, made with crews that fit the job.</p></article>
     </div>
   </div>
 </section>
