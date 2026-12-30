@@ -5,6 +5,7 @@ A sample homepage for reviewing the color and layout direction for Meredith Bret
 Open `index.html`, or the published page, and use the bar at the top:
 
 - **Colors** 1 and 2: two accent colorways on the same base (Spruce, Lake, Snow)
+- **Colors** 3: a full palette of its own (Petrol, Teal, Canvas, Coral, Ice) in the same roles
 - **Accent strength**: softens the accent colors, in 10% steps
 
 The row of chips lists each color on the page with its hex code. The web address records the current view, so any view can be shared as a link.

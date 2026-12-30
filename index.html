@@ -9,9 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
 /* Layout idea: a dark Spruce hero that frames the image, a Lake band for the three words, then light Snow
-   pages below. Two accents, one tone each, used as fills and rules. On the light pages Lake carries the text emphasis. */
+   pages below. Two accents, one tone each, used as fills and rules. On the light pages Lake carries the text emphasis.
+   Colors 3 swaps all five colors: its dark, band and light take the Spruce, Lake and Snow roles, so the names
+   below are roles as much as colors. */
 :root {
   --spruce: #0A0F18; --lake: #1F406A; --snow: #E6E8F3;
+  --spruce-rgb: 10,15,24; --lake-rgb: 31,64,106; --snow-rgb: 230,232,243; /* the same three, for see-through lines and washes */
   --action-l: #99C5DF;  /* Glacier: fills, and the highlighted word on dark */
   --support-l: #D6BB79; /* Aspen: rules, eyebrows on dark, tinted surfaces */
   /* The first name in each stack is the Adobe Fonts face; the second is the stand-in that loads today. */
@@ -75,6 +78,7 @@ a { color: inherit; }
       <span>Colors</span>
       <button type="button" data-cw="1" aria-pressed="true"><i class="dot" style="background:#99C5DF"></i><i class="dot" style="background:#D6BB79"></i>1</button>
       <button type="button" data-cw="2" aria-pressed="false"><i class="dot" style="background:#A0C48D"></i><i class="dot" style="background:#E9DDC4"></i>2</button>
+      <button type="button" data-cw="3" aria-pressed="false"><i class="dot" style="background:#FC6355"></i><i class="dot" style="background:#9EBEC9"></i>3</button>
     </div>
     <div class="grp">
       <label for="accent">Accent strength</label>
@@ -82,9 +86,9 @@ a { color: inherit; }
       <output id="accentOut" for="accent">70%</output>
     </div>
     <div class="chips" id="palette" aria-label="Colors on this page">
-      <span class="chip"><i style="background:#0A0F18"></i><b>Spruce</b><code>#0A0F18</code></span>
-      <span class="chip"><i style="background:#1F406A"></i><b>Lake</b><code>#1F406A</code></span>
-      <span class="chip"><i style="background:#E6E8F3"></i><b>Snow</b><code>#E6E8F3</code></span>
+      <span class="chip"><i id="chipD" style="background:#0A0F18"></i><b id="chipDn">Spruce</b><code id="chipDh">#0A0F18</code></span>
+      <span class="chip"><i id="chipB" style="background:#1F406A"></i><b id="chipBn">Lake</b><code id="chipBh">#1F406A</code></span>
+      <span class="chip"><i id="chipL" style="background:#E6E8F3"></i><b id="chipLn">Snow</b><code id="chipLh">#E6E8F3</code></span>
       <span class="chip"><i id="chipA" style="background:#99C5DF"></i><b id="chipAn">Glacier</b><code id="chipAh">#99C5DF</code></span>
       <span class="chip"><i id="chipS" style="background:#D6BB79"></i><b id="chipSn">Aspen</b><code id="chipSh">#D6BB79</code></span>
     </div>
@@ -94,7 +98,7 @@ a { color: inherit; }
 <style>
 .hero { position: relative; background: var(--spruce); color: var(--snow); isolation: isolate; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,15,24,.92) 0%, rgba(10,15,24,.72) 48%, rgba(10,15,24,.18) 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(var(--spruce-rgb),.92) 0%, rgba(var(--spruce-rgb),.72) 48%, rgba(var(--spruce-rgb),.18) 100%); }
 .site-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 26px; padding-bottom: 26px; }
 .site-head .mark { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .nav { display: flex; flex-wrap: wrap; gap: 10px clamp(16px, 2.6vw, 34px); list-style: none; }
@@ -151,19 +155,19 @@ a { color: inherit; }
 .light h2 { font-size: clamp(22px, 2.9vw, 36px); }
 .light h2 em { font-style: normal; color: var(--hl-light); }
 .inl { text-decoration: underline; text-decoration-color: var(--rule-light); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.hair { border-top: 1px solid rgba(10,15,24,.2); }
+.hair { border-top: 1px solid rgba(var(--spruce-rgb),.2); }
 .services .wrap { padding-top: clamp(56px, 8vw, 100px); padding-bottom: clamp(48px, 6vw, 80px); display: grid; gap: clamp(32px, 5vw, 56px); }
 .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 64px); align-items: start; }
 .intro .head { display: grid; gap: 14px; }
 .intro .copy { display: grid; gap: 18px; max-width: 36em; justify-items: start; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .card { padding: 26px 22px 6px 0; display: grid; gap: 10px; align-content: start; }
-.card + .card { padding-left: 22px; border-left: 1px solid rgba(10,15,24,.2); }
+.card + .card { padding-left: 22px; border-left: 1px solid rgba(var(--spruce-rgb),.2); }
 .card h3 { font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; font-size: 22px; line-height: 1.25; }
 @media (min-width: 901px) { .card h3 { min-height: 2.5em; } }
 .card p { font-size: 16px; }
-@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card:nth-child(3) { padding-left: 0; border-left: 0; } .card:nth-child(n+3) { border-top: 1px solid rgba(10,15,24,.2); } }
-@media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } .card + .card { padding-left: 0; border-left: 0; border-top: 1px solid rgba(10,15,24,.2); } }
+@media (max-width: 900px) { .intro { grid-template-columns: minmax(0, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card:nth-child(3) { padding-left: 0; border-left: 0; } .card:nth-child(n+3) { border-top: 1px solid rgba(var(--spruce-rgb),.2); } }
+@media (max-width: 520px) { .cards { grid-template-columns: minmax(0, 1fr); } .card + .card { padding-left: 0; border-left: 0; border-top: 1px solid rgba(var(--spruce-rgb),.2); } }
 </style>
 <section class="light services" id="services">
   <div class="wrap">
@@ -193,7 +197,7 @@ a { color: inherit; }
 .work .top > div { display: grid; gap: 12px; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .tile { display: grid; gap: 12px; align-content: start; text-decoration: none; }
-.tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; outline: 1px solid rgba(31,64,106,.22); outline-offset: -1px; }
+.tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; outline: 1px solid rgba(var(--lake-rgb),.22); outline-offset: -1px; }
 .tile .label { color: var(--label-light); }
 .tile h3 { font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; font-size: 17px; line-height: 1.3; }
 @media (max-width: 980px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -283,7 +287,7 @@ a { color: inherit; }
 .foot { background: var(--spruce); color: var(--snow); }
 .foot .wrap { padding-top: clamp(40px, 5.4vw, 64px); padding-bottom: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 48px; align-items: end; }
 .foot .eyebrow { color: var(--eyebrow-dark); margin-top: 10px; }
-.foot small { grid-column: 1 / -1; font-size: 14px; opacity: 0.8; border-top: 1px solid rgba(230,232,243,.25); padding-top: 18px; }
+.foot small { grid-column: 1 / -1; font-size: 14px; opacity: 0.8; border-top: 1px solid rgba(var(--snow-rgb),.25); padding-top: 18px; }
 @media (max-width: 720px) { .foot .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <footer class="foot">
@@ -306,14 +310,19 @@ a { color: inherit; }
 (function () {
   var root = document.documentElement;
   var C = { spruce: "#0A0F18", lake: "#1F406A", snow: "#E6E8F3", actionL: "#99C5DF", supportL: "#D6BB79" };
-  // Two colorways. card: how strongly the support color tints the quote card. ruleOnLight: which accent draws
-  // the short rules and link underlines on the Snow pages (the pale sand would vanish there, so sage does it).
+  // Three colorways. card: how strongly the support color tints the quote card. ruleOnLight: which accent draws
+  // the link underlines on the light pages (the pale sand would vanish there, so sage does it).
+  // Colors 1 and 2 share the base above. Colors 3 brings its own dark, band and light (base), sampled with its
+  // accents from one reference image; they take the Spruce, Lake and Snow roles in that order.
+  var BASE = { dark: "#0A0F18", band: "#1F406A", light: "#E6E8F3", names: ["Spruce", "Lake", "Snow"] };
   var CW = {
     1: { action: "#99C5DF", support: "#D6BB79", actionName: "Glacier", supportName: "Aspen", card: 0.45, ruleOnLight: "support" },
-    2: { action: "#A0C48D", support: "#E9DDC4", actionName: "Sage", supportName: "Sand", card: 1, ruleOnLight: "action" }
+    2: { action: "#A0C48D", support: "#E9DDC4", actionName: "Sage", supportName: "Sand", card: 1, ruleOnLight: "action" },
+    3: { action: "#FC6355", support: "#9EBEC9", actionName: "Coral", supportName: "Ice", card: 0.45, ruleOnLight: "action",
+         base: { dark: "#0A2F42", band: "#395F76", light: "#EFE7E1", names: ["Petrol", "Teal", "Canvas"] } }
   };
   // Each colorway opens at its own accent strength and remembers where the slider was left.
-  var DEF = { 1: 70, 2: 30 }, own = { 1: 70, 2: 30 }, strength = 70, cw = 1;
+  var DEF = { 1: 70, 2: 30, 3: 100 }, own = { 1: 70, 2: 30, 3: 100 }, strength = 70, cw = 1;
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function hex(c) { return "#" + c.map(function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); }).join("").toUpperCase(); }
   function lum(h) { var c = rgb(h).map(function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
@@ -326,7 +335,13 @@ a { color: inherit; }
   function apply(writeHash) {
     strength = own[cw];
     var t = strength / 100, set = function (k, v) { root.style.setProperty(k, v); }, k = CW[cw];
-    C.actionL = k.action; C.supportL = k.support;
+    var b = k.base || BASE;
+    C.spruce = b.dark; C.lake = b.band; C.snow = b.light; C.actionL = k.action; C.supportL = k.support;
+    set("--spruce", b.dark); set("--lake", b.band); set("--snow", b.light);
+    set("--spruce-rgb", rgb(b.dark).join(",")); set("--lake-rgb", rgb(b.band).join(",")); set("--snow-rgb", rgb(b.light).join(","));
+    [["D", b.dark], ["B", b.band], ["L", b.light]].forEach(function (p, i) {
+      document.getElementById("chip" + p[0]).style.background = p[1]; document.getElementById("chip" + p[0] + "n").textContent = b.names[i]; document.getElementById("chip" + p[0] + "h").textContent = p[1];
+    });
     set("--action-l", k.action); set("--support-l", k.support);
     document.getElementById("chipA").style.background = k.action; document.getElementById("chipAn").textContent = k.actionName; document.getElementById("chipAh").textContent = k.action;
     document.getElementById("chipS").style.background = k.support; document.getElementById("chipSn").textContent = k.supportName; document.getElementById("chipSh").textContent = k.support;
@@ -345,7 +360,7 @@ a { color: inherit; }
     var name = [cw > 1 ? "colors-" + cw : "", strength !== DEF[cw] ? "accent-" + strength : ""].filter(Boolean).join("-");
     if (writeHash) { try { history.replaceState(null, "", name ? "#" + name : location.pathname + location.search); } catch (e) { /* preview frames may refuse; the page still works */ } }
   }
-  function readHash() { var m = /^#(?:colors-([12]))?-?(?:accent-([2-9]0|100))?$/.exec(location.hash || "") || []; cw = m[1] ? +m[1] : 1; own = { 1: DEF[1], 2: DEF[2] }; if (m[2]) own[cw] = +m[2]; }
+  function readHash() { var m = /^#(?:colors-([123]))?-?(?:accent-([2-9]0|100))?$/.exec(location.hash || "") || []; cw = m[1] ? +m[1] : 1; own = { 1: DEF[1], 2: DEF[2], 3: DEF[3] }; if (m[2]) own[cw] = +m[2]; }
   document.getElementById("accent").addEventListener("input", function (e) { own[cw] = +e.target.value; apply(true); });
   document.querySelector(".tool").addEventListener("click", function (e) { var b = e.target.closest("[data-cw]"); if (b) { cw = +b.dataset.cw; apply(true); } });
   window.addEventListener("hashchange", function () { readHash(); apply(false); });
